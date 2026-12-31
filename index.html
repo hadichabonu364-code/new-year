@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yangi Yil 2027 — Mo'jizalar bilan kelmoqda</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600;1,700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            evergreen: {
+              950: '#081b15',
+              900: '#0b241d',
+              850: '#0f3027',
+              800: '#133d32',
+              700: '#1b5e43',
+            },
+            cream: {
+              50: '#fdfaf4',
+              100: '#f8f3e9',
+              200: '#ede2cd',
+              300: '#dcc89e',
+            },
+            festive: {
+              red: '#e04335',
+              redDark: '#c53225',
+              gold: '#f5c84c',
+              emerald: '#1b5e43',
+              ice: '#60a5fa',
+            },
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-dark: #0b241d;
+      --bg-deep: #081b15;
+      --cream: #f8f3e9;
+      --red: #e04335;
+      --gold: #f5c84c;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--cream);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Fullscreen FX canvas: snow, fireworks, rockets, thrown snowballs & gifts */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Frosted Navbar */
+    .nav-bar {
+      background: rgba(8, 27, 21, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(245, 200, 76, 0.22);
+    }
+
+    /* Garland lights beneath navbar */
+    .garland {
+      position: fixed;
+      top: 64px;
+      left: 0;
+      right: 0;
+      height: 24px;
+      z-index: 48;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-around;
+      overflow: hidden;
+    }
+    .garland-wire {
+      position: absolute;
+      top: -8px;
+      left: -2%;
+      right: -2%;
+      height: 16px;
+      border-bottom: 2px solid rgba(245, 200, 76, 0.35);
+      border-radius: 50%;
+    }
+    .bulb {
+      width: 9px;
+      height: 13px;
+      border-radius: 50% 50% 45% 45%;
+      margin-top: 5px;
+      animation: blink 1.8s infinite ease-in-out;
+    }
+    .bulb:nth-child(4n+1) { background: #e04335; box-shadow: 0 0 10px #e04335; }
+    .bulb:nth-child(4n+2) { background: #f5c84c; box-shadow: 0 0 10px #f5c84c; animation-delay: 0.45s; }
+    .bulb:nth-child(4n+3) { background: #60a5fa; box-shadow: 0 0 10px #60a5fa; animation-delay: 0.9s; }
+    .bulb:nth-child(4n+4) { background: #4ade80; box-shadow: 0 0 10px #4ade80; animation-delay: 1.35s; }
+    @keyframes blink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.85); }
+    }
+
+    /* Equalizer bars */
+    .eq-bar { width: 3px; height: 4px; background: #fff; border-radius: 2px; }
+    .eq-on .eq-bar:nth-child(1) { animation: eq 0.55s infinite ease-in-out; }
+    .eq-on .eq-bar:nth-child(2) { animation: eq 0.45s 0.15s infinite ease-in-out; }
+    .eq-on .eq-bar:nth-child(3) { animation: eq 0.65s 0.3s infinite ease-in-out; }
+    @keyframes eq { 0%, 100% { height: 4px; } 50% { height: 13px; } }
+
+    /* Always-visible corner characters */
+    @keyframes bobLeft { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-7px) rotate(1.5deg); } }
+    @keyframes bobRight { 0%,100% { transform: translateY(0) rotate(1deg); } 50% { transform: translateY(-8px) rotate(-1.5deg); } }
+    .char-left { animation: bobLeft 3.5s ease-in-out infinite; }
+    .char-right { animation: bobRight 3.2s ease-in-out infinite; }
+
+    @keyframes popIn { 0% { opacity: 0; transform: translateY(6px) scale(0.9); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+    .speech-open { display: block !important; animation: popIn 0.25s ease-out forwards; }
+
+    /* Ornaments */
+    .ornament { cursor: pointer; transition: transform 0.2s ease, filter 0.2s ease; }
+    .ornament:hover { transform: scale(1.2); filter: drop-shadow(0 0 12px rgba(245, 200, 76, 0.95)); }
+    .ornament.opened { filter: drop-shadow(0 0 12px #fff); }
+
+    /* Print ticket */
+    @media print {
+      body * { visibility: hidden; }
+      #ticket-card, #ticket-card * { visibility: visible; }
+      #ticket-card { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 100%; max-width: 480px; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-festive-gold selection:text-evergreen-950">
+
+  <!-- Fullscreen FX Canvas -->
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- Hidden file input for local talking Qorbobo & Qorqiz video -->
+  <input id="video-input" type="file" accept="video/mp4,video/webm,video/*" class="hidden" />
+
+  <!-- ==========================================
+       1. NAVBAR
+  =========================================== -->
+  <header class="fixed top-0 inset-x-0 z-50 nav-bar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Logo -->
+      <a href="#hero" class="flex items-center gap-2 shrink-0">
+        <span class="w-8 h-8 rounded-full bg-festive-red/25 border border-festive-gold/60 flex items-center justify-center text-festive-gold">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+        </span>
+        <span class="font-serif text-lg sm:text-xl font-bold text-cream-50">
+          Yangi Yil <span class="text-festive-gold italic">2027</span>
+        </span>
+      </a>
+
+      <!-- Center Links -->
+      <nav class="hidden md:flex items-center gap-7 text-[11px] font-bold tracking-[0.16em] uppercase text-cream-100/85">
+        <a href="#qahramonlar" class="hover:text-festive-gold transition-colors">QAHRAMONLAR</a>
+        <a href="#dastur" class="hover:text-festive-gold transition-colors">DASTUR</a>
+        <a href="#tilaklar" class="hover:text-festive-gold transition-colors">TILAKLAR</a>
+        <a href="#taklifnoma" class="hover:text-festive-gold transition-colors">TAKLIFNOMA</a>
+      </nav>
+
+      <!-- Right CTA -->
+      <a href="#taklifnoma" class="bg-festive-red hover:bg-festive-redDark text-white text-[11px] font-bold tracking-wider uppercase px-4 sm:px-5 py-2.5 rounded-full shadow-lg shadow-festive-red/30 transition-all active:scale-95 shrink-0">
+        TAKLIFNOMA OLISH
+      </a>
+    </div>
+  </header>
+
+  <!-- Garland Lights -->
+  <div class="garland" aria-hidden="true">
+    <div class="garland-wire"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb hidden sm:block"></div><div class="bulb hidden sm:block"></div>
+    <div class="bulb hidden md:block"></div><div class="bulb hidden md:block"></div>
+    <div class="bulb hidden lg:block"></div><div class="bulb hidden lg:block"></div>
+  </div>
+
+  <!-- ==========================================
+       2. HERO SECTION
+  =========================================== -->
+  <section id="hero" class="relative min-h-screen flex flex-col justify-between pt-24 pb-16 overflow-hidden bg-gradient-to-b from-evergreen-950 via-evergreen-850 to-evergreen-900">
+    <!-- Custom Uploaded Video Background -->
+    <video id="hero-video" autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700 z-0"></video>
+
+    <!-- Atmospheric Bokeh & Tree Silhouette -->
+    <div class="absolute inset-0 pointer-events-none z-0 overflow-hidden">
+      <div class="absolute top-20 left-[18%] w-72 h-72 rounded-full bg-festive-gold/15 blur-3xl"></div>
+      <div class="absolute top-32 right-[20%] w-80 h-80 rounded-full bg-festive-red/15 blur-3xl"></div>
+      <div class="absolute bottom-10 left-[40%] w-96 h-96 rounded-full bg-emerald-400/10 blur-3xl"></div>
+      <!-- Glowing background tree silhouette -->
+      <svg class="absolute bottom-0 left-1/2 -translate-x-1/2 h-[82%] opacity-25" viewBox="0 0 400 500">
+        <polygon points="200,20 120,160 280,160" fill="#1b5e43"/>
+        <polygon points="200,100 80,290 320,290" fill="#133d32"/>
+        <polygon points="200,190 40,460 360,460" fill="#0f3027"/>
+        <circle cx="200" cy="20" r="14" fill="#f5c84c"/>
+        <circle cx="165" cy="145" r="5" fill="#e04335"/>
+        <circle cx="240" cy="210" r="6" fill="#f5c84c"/>
+        <circle cx="135" cy="270" r="5" fill="#60a5fa"/>
+        <circle cx="265" cy="340" r="6" fill="#e04335"/>
+        <circle cx="150" cy="380" r="5" fill="#f5c84c"/>
+      </svg>
+    </div>
+
+    <div class="absolute inset-0 bg-gradient-to-t from-evergreen-900 via-evergreen-900/25 to-evergreen-950/60 z-[1] pointer-events-none"></div>
+
+    <!-- Top-Right Hero Control Bar -->
+    <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-end gap-2 pt-2">
+      <button id="btn-sound" onclick="toggleMusic()" class="flex items-center gap-2 bg-festive-red hover:bg-festive-redDark text-white text-[11px] font-bold tracking-wider uppercase px-4 py-2 rounded-full shadow-lg transition-all active:scale-95">
+        <span id="sound-icon">🔇</span>
+        <span id="sound-label">OVOZNI YOQISH</span>
+        <span id="eq-bars" class="flex items-end gap-[2px] h-3">
+          <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+        </span>
+      </button>
+
+      <button id="btn-pause" onclick="togglePlayState()" class="bg-cream-50 hover:bg-white text-evergreen-950 text-[11px] font-bold tracking-wider uppercase px-4 py-2 rounded-full shadow-lg transition-all active:scale-95">
+        ⏸ TO'XTATISH
+      </button>
+
+      <button onclick="launchVolley(7)" class="bg-festive-gold hover:bg-yellow-300 text-evergreen-950 text-[11px] font-bold tracking-wider uppercase px-4 py-2 rounded-full shadow-lg transition-all active:scale-95">
+        🎆 SALYUT
+      </button>
+
+      <button onclick="document.getElementById('video-input').click()" class="bg-evergreen-950/60 hover:bg-evergreen-800 text-cream-100 border border-cream-100/25 text-[11px] font-semibold px-3.5 py-2 rounded-full transition-all">
+        🎬 Video yuklash
+      </button>
+    </div>
+
+    <!-- Bottom Hero Grid -->
+    <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+      <!-- Bottom Left Copy -->
+      <div class="lg:col-span-7 space-y-5">
+        <div class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.22em] uppercase text-festive-gold">
+          <span class="w-8 h-[1px] bg-festive-gold"></span>
+          SEHRLI KECHA · 2027
+        </div>
+        <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1.06] text-cream-50 drop-shadow-lg">
+          YANGI YIL:<br />
+          <span class="italic font-semibold text-festive-gold">mo'jizalar</span><br />
+          bilan kelmoqda
+        </h1>
+        <p class="max-w-xl text-sm sm:text-base text-cream-100/85 leading-relaxed">
+          Sehrli archa, Qorbobo va Qorqiz, yangi marosimda yarim tun salyuti. 2027-yilni birga kutib olamiz.
+        </p>
+      </div>
+
+      <!-- Bottom Right Countdown + Buttons -->
+      <div class="lg:col-span-5 flex flex-col lg:items-end gap-4">
+        <div class="grid grid-cols-4 gap-2.5 sm:gap-3 w-full max-w-md">
+          <div class="bg-cream-100 text-evergreen-950 rounded-2xl p-3 text-center shadow-xl">
+            <div id="cd-d" class="font-serif text-2xl sm:text-3xl font-bold leading-none">00</div>
+            <div class="mt-1.5 text-[10px] font-bold tracking-widest uppercase text-evergreen-800/75">KUN</div>
+          </div>
+          <div class="bg-blue-50 text-blue-950 rounded-2xl p-3 text-center shadow-xl">
+            <div id="cd-h" class="font-serif text-2xl sm:text-3xl font-bold leading-none">00</div>
+            <div class="mt-1.5 text-[10px] font-bold tracking-widest uppercase text-blue-800/75">SOAT</div>
+          </div>
+          <div class="bg-festive-emerald text-white rounded-2xl p-3 text-center shadow-xl">
+            <div id="cd-m" class="font-serif text-2xl sm:text-3xl font-bold leading-none">00</div>
+            <div class="mt-1.5 text-[10px] font-bold tracking-widest uppercase text-emerald-100">DAQIQA</div>
+          </div>
+          <div class="bg-festive-red text-white rounded-2xl p-3 text-center shadow-xl animate-pulse">
+            <div id="cd-s" class="font-serif text-2xl sm:text-3xl font-bold leading-none">00</div>
+            <div class="mt-1.5 text-[10px] font-bold tracking-widest uppercase text-red-100">SONIYA</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 w-full max-w-md lg:justify-end">
+          <a href="#taklifnoma" class="bg-festive-red hover:bg-festive-redDark text-white text-[11px] font-bold tracking-wider uppercase px-5 py-3 rounded-xl shadow-lg transition-all active:scale-95">
+            BAYRAMGA QO'SHILISH
+          </a>
+          <a href="#sehrli-archa" class="border border-cream-100/35 hover:border-festive-gold text-cream-50 hover:text-festive-gold text-[11px] font-bold tracking-wider uppercase px-5 py-3 rounded-xl transition-all">
+            SEHRLI ARCHA ↓
+          </a>
+          <span class="font-serif italic text-festive-gold text-sm ml-1">Xush kelibsiz!</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       3. ALWAYS-VISIBLE CORNER CHARACTERS
+       LEFT: QORQIZ (shoots fireworks from wand)
+       RIGHT: QORBOBO (throws snowballs & gifts)
+  =========================================== -->
+  <!-- LEFT — QORQIZ -->
+  <div id="corner-qorqiz" class="fixed bottom-4 left-3 sm:left-5 z-[999] flex flex-col items-start select-none pointer-events-auto">
+    <div id="qorqiz-speech" class="hidden mb-2 max-w-[180px] bg-cream-50 text-evergreen-950 text-xs font-semibold px-3 py-2 rounded-2xl rounded-bl-sm shadow-2xl border border-blue-300">
+      Salyutlar siz uchun! ✨
+    </div>
+    <button onclick="qorqizAction()" title="Qorqiz — bosing, salyut otsin!" class="char-left group focus:outline-none cursor-pointer">
+      <svg class="w-24 h-28 sm:w-28 sm:h-32 drop-shadow-2xl group-hover:scale-110 transition-transform" viewBox="0 0 120 140">
+        <!-- Magic Wand -->
+        <line x1="88" y1="92" x2="106" y2="34" stroke="#f5c84c" stroke-width="4" stroke-linecap="round"/>
+        <polygon points="106,20 110,30 120,30 112,36 115,46 106,40 97,46 100,36 92,30 102,30" fill="#f5c84c"/>
+        <!-- Golden Braids -->
+        <path d="M36 52 C28 84, 28 106, 36 112" stroke="#f5d07a" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <path d="M80 52 C88 84, 88 106, 80 112" stroke="#f5d07a" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <!-- Icy Blue Kokoshnik Hat -->
+        <path d="M32 48 C34 14, 82 14, 84 48 Z" fill="#3b82f6"/>
+        <rect x="30" y="42" width="56" height="10" rx="5" fill="#ffffff"/>
+        <circle cx="58" cy="28" r="4" fill="#fff"/>
+        <!-- Face -->
+        <circle cx="58" cy="62" r="20" fill="#ffe1c6"/>
+        <circle cx="51" cy="60" r="2.6" fill="#1e293b"/>
+        <circle cx="65" cy="60" r="2.6" fill="#1e293b"/>
+        <circle cx="46" cy="66" r="3.5" fill="#fca5a5" opacity="0.5"/>
+        <circle cx="70" cy="66" r="3.5" fill="#fca5a5" opacity="0.5"/>
+        <path d="M52 70 Q58 75 64 70" stroke="#e04335" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <!-- Blue Coat with White Fur Trim -->
+        <path d="M26 130 C28 86, 88 86, 90 130 Z" fill="#2563eb"/>
+        <rect x="53" y="88" width="10" height="42" fill="#ffffff"/>
+        <rect x="25" y="124" width="66" height="8" rx="4" fill="#ffffff"/>
+      </svg>
+      <span class="block text-center -mt-1 px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-[10px] font-bold tracking-wider uppercase shadow-lg">
+        Qorqiz ✨
+      </span>
+    </button>
+  </div>
+
+  <!-- RIGHT — QORBOBO -->
+  <div id="corner-qorbobo" class="fixed bottom-4 right-3 sm:right-5 z-[999] flex flex-col items-end select-none pointer-events-auto">
+    <div id="qorbobo-speech" class="hidden mb-2 max-w-[180px] bg-cream-50 text-evergreen-950 text-xs font-semibold px-3 py-2 rounded-2xl rounded-br-sm shadow-2xl border border-festive-gold">
+      Sovg'a va qorlar! 🎁
+    </div>
+    <button onclick="qorboboAction()" title="Qorbobo — bosing, sovg'a va qor otsin!" class="char-right group focus:outline-none cursor-pointer">
+      <svg class="w-24 h-28 sm:w-28 sm:h-32 drop-shadow-2xl group-hover:scale-110 transition-transform" viewBox="0 0 120 140">
+        <!-- Gift Sack -->
+        <ellipse cx="26" cy="96" rx="18" ry="24" fill="#b45309"/>
+        <rect x="16" y="72" width="20" height="6" rx="3" fill="#f5c84c"/>
+        <!-- Red Hat -->
+        <path d="M36 46 C40 12, 86 10, 98 44 Z" fill="#e04335"/>
+        <circle cx="98" cy="42" r="8" fill="#ffffff"/>
+        <rect x="32" y="40" width="66" height="12" rx="6" fill="#ffffff"/>
+        <!-- Face -->
+        <circle cx="64" cy="62" r="21" fill="#ffd8b5"/>
+        <circle cx="56" cy="58" r="2.8" fill="#1a1a1a"/>
+        <circle cx="72" cy="58" r="2.8" fill="#1a1a1a"/>
+        <circle cx="50" cy="65" r="4" fill="#fca5a5" opacity="0.55"/>
+        <circle cx="78" cy="65" r="4" fill="#fca5a5" opacity="0.55"/>
+        <!-- Fluffy White Beard -->
+        <path d="M40 66 C36 100, 92 100, 88 66 C80 74, 48 74, 40 66 Z" fill="#ffffff"/>
+        <!-- Red Coat -->
+        <path d="M30 130 C30 92, 98 92, 98 130 Z" fill="#e04335"/>
+        <rect x="59" y="92" width="10" height="38" fill="#ffffff"/>
+        <rect x="29" y="124" width="70" height="8" rx="4" fill="#ffffff"/>
+        <circle cx="64" cy="102" r="2.6" fill="#f5c84c"/>
+        <circle cx="64" cy="113" r="2.6" fill="#f5c84c"/>
+      </svg>
+      <span class="block text-center -mt-1 px-2.5 py-0.5 rounded-full bg-festive-red text-white text-[10px] font-bold tracking-wider uppercase shadow-lg">
+        Qorbobo 🎁
+      </span>
+    </button>
+  </div>
+
+  <!-- ==========================================
+       4. SEHRLI ARCHA SECTION
+  =========================================== -->
+  <section id="sehrli-archa" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto bg-evergreen-800/75 border border-festive-gold/25 rounded-3xl p-6 sm:p-10 shadow-2xl">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <p class="text-[11px] font-bold tracking-[0.22em] uppercase text-festive-gold mb-2">SEHRLI ARCHA · 2027-YIL BASHORATI</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-cream-50">
+          Archa o'yinchog'ini tanlang va <span class="italic text-festive-gold">tilakni oching</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- SVG Tree -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="w-full max-w-xs aspect-[4/5] bg-evergreen-950/65 border border-cream-100/15 rounded-3xl p-4 flex items-center justify-center">
+            <svg viewBox="0 0 300 380" class="w-full h-full">
+              <polygon points="150,18 159,42 184,42 164,57 171,81 150,66 129,81 136,57 116,42 141,42" fill="#f5c84c"/>
+              <rect x="132" y="315" width="36" height="42" rx="6" fill="#5c3a21"/>
+              <polygon points="150,65 82,165 218,165" fill="#1b5e43"/>
+              <polygon points="150,120 60,245 240,245" fill="#154d37"/>
+              <polygon points="150,185 38,322 262,322" fill="#0f3c2b"/>
+              <path d="M100 150 Q150 175 200 150" fill="none" stroke="#f5c84c" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.7"/>
+              <path d="M78 220 Q150 255 222 220" fill="none" stroke="#f5c84c" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.7"/>
+              <path d="M58 292 Q150 330 242 292" fill="none" stroke="#f5c84c" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.7"/>
+
+              <g class="ornament" data-id="0" onclick="openOrnament(0)"><circle cx="150" cy="128" r="15" fill="#e04335" stroke="#fff" stroke-width="2"/><text x="150" y="133" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">1</text></g>
+              <g class="ornament" data-id="1" onclick="openOrnament(1)"><circle cx="115" cy="195" r="15" fill="#f5c84c" stroke="#fff" stroke-width="2"/><text x="115" y="200" text-anchor="middle" fill="#081b15" font-size="11" font-weight="bold">2</text></g>
+              <g class="ornament" data-id="2" onclick="openOrnament(2)"><circle cx="185" cy="195" r="15" fill="#60a5fa" stroke="#fff" stroke-width="2"/><text x="185" y="200" text-anchor="middle" fill="#081b15" font-size="11" font-weight="bold">3</text></g>
+              <g class="ornament" data-id="3" onclick="openOrnament(3)"><circle cx="95" cy="272" r="15" fill="#a855f7" stroke="#fff" stroke-width="2"/><text x="95" y="277" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">4</text></g>
+              <g class="ornament" data-id="4" onclick="openOrnament(4)"><circle cx="150" cy="282" r="15" fill="#f43f5e" stroke="#fff" stroke-width="2"/><text x="150" y="287" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">5</text></g>
+              <g class="ornament" data-id="5" onclick="openOrnament(5)"><circle cx="205" cy="272" r="15" fill="#22c55e" stroke="#fff" stroke-width="2"/><text x="205" y="277" text-anchor="middle" fill="#081b15" font-size="11" font-weight="bold">6</text></g>
+            </svg>
+          </div>
+          <div id="orn-progress" class="mt-4 px-4 py-1.5 rounded-full bg-evergreen-950/80 border border-festive-gold/30 text-xs font-bold text-festive-gold">
+            Archa o'yinchoqlari: 0/6 ochildi
+          </div>
+        </div>
+
+        <!-- Prediction Card -->
+        <div class="lg:col-span-7 bg-evergreen-950/60 border border-cream-100/15 rounded-3xl p-6 sm:p-9 shadow-xl">
+          <span id="pred-badge" class="inline-block px-3 py-1 rounded-full bg-festive-red/20 text-festive-gold text-[11px] font-bold uppercase tracking-wider">
+            ● QIZIL SHAR
+          </span>
+          <p id="pred-quote" class="font-serif italic text-2xl sm:text-3xl leading-snug text-cream-50 mt-5 min-h-[100px]">
+            "Bu yil sizni katta oilaviy quvonch va iliq uchrashuvlar kutmoqda!"
+          </p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <button onclick="launchVolley(8)" class="bg-festive-red hover:bg-festive-redDark text-white text-[11px] font-bold uppercase tracking-wider px-5 py-3 rounded-xl transition-all active:scale-95">
+              KATTA BAYRAM SALYUTI
+            </button>
+            <button onclick="qorboboAction()" class="bg-festive-emerald hover:bg-emerald-700 text-white text-[11px] font-bold uppercase tracking-wider px-5 py-3 rounded-xl transition-all active:scale-95">
+              QORBOBODAN QOR OTISH
+            </button>
+            <button onclick="qorqizAction()" class="border border-cream-100/35 hover:border-festive-gold text-cream-50 text-[11px] font-bold uppercase tracking-wider px-5 py-3 rounded-xl transition-all active:scale-95">
+              QORQIZDAN QOR/SALYUT
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       5. QAHRAMONLAR — 3 CREAM CARDS SIDE BY SIDE
+  =========================================== -->
+  <section id="qahramonlar" class="relative z-10 py-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-10">
+        <p class="text-[11px] font-bold tracking-[0.22em] uppercase text-festive-gold mb-2">BAYRAM QAHRAMONLARI</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-cream-50">Sehrli <span class="italic text-festive-gold">uchtalik</span></h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1: Qorbobo -->
+        <div class="bg-cream-100 text-evergreen-950 rounded-3xl overflow-hidden shadow-2xl flex flex-col">
+          <div class="h-44 bg-gradient-to-br from-festive-red to-red-900 flex items-center justify-center relative">
+            <span class="text-7xl drop-shadow-xl">🎅🏻</span>
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/95 text-festive-red text-[10px] font-bold uppercase tracking-wider shadow">100+ sovg'a</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-2xl font-bold">Qorbobo</h3>
+              <p class="text-sm text-evergreen-800/80 mt-2 leading-relaxed">
+                Yangi yil xonadoningizga tinchlik, baraka va qop to'la sovg'alar olib keladi.
+              </p>
+            </div>
+            <button onclick="qorboboAction()" class="mt-6 w-full bg-festive-red hover:bg-festive-redDark text-white text-[11px] font-bold uppercase tracking-wider py-3.5 rounded-xl transition-all active:scale-95">
+              QOR OTISH VA SOVG'A OLISH
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2: Qorqiz -->
+        <div class="bg-cream-100 text-evergreen-950 rounded-3xl overflow-hidden shadow-2xl flex flex-col">
+          <div class="h-44 bg-gradient-to-br from-blue-500 to-indigo-800 flex items-center justify-center relative">
+            <span class="text-7xl drop-shadow-xl">👸🏻</span>
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/95 text-blue-700 text-[10px] font-bold uppercase tracking-wider shadow">Sehrli tayoqcha</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-2xl font-bold">Qorqiz</h3>
+              <p class="text-sm text-evergreen-800/80 mt-2 leading-relaxed">
+                Sehrli tayoqchasi bilan osmonni rang-barang bayram salyutlari bilan bezaydi.
+              </p>
+            </div>
+            <button onclick="qorqizAction()" class="mt-6 w-full bg-festive-emerald hover:bg-emerald-800 text-white text-[11px] font-bold uppercase tracking-wider py-3.5 rounded-xl transition-all active:scale-95">
+              MAGIK BILAN SALYUT OTISH
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 3: Bayram Archasi -->
+        <div class="bg-cream-100 text-evergreen-950 rounded-3xl overflow-hidden shadow-2xl flex flex-col">
+          <div class="h-44 bg-gradient-to-br from-festive-emerald to-evergreen-950 flex items-center justify-center relative">
+            <span class="text-7xl drop-shadow-xl">🎄</span>
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-festive-gold text-evergreen-950 text-[10px] font-bold uppercase tracking-wider shadow">300+ o'yinchoq</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-2xl font-bold">Bayram Archasi</h3>
+              <p class="text-sm text-evergreen-800/80 mt-2 leading-relaxed">
+                12 metrlik oltin bezakli archa atrofida barcha mehmonlar uchun unutilmas kecha.
+              </p>
+            </div>
+            <a href="#taklifnoma" class="mt-6 block text-center w-full bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold uppercase tracking-wider py-3.5 rounded-xl transition-all active:scale-95">
+              TAKLIFNOMA RASMIYLASHTIRISH
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       6. BAYRAM DASTURI (4 TIME-SLOT CARDS)
+  =========================================== -->
+  <section id="dastur" class="relative z-10 py-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-[11px] font-bold tracking-[0.22em] uppercase text-festive-gold mb-2">31-DEKABR OQSHOMI · TADBIR JADVALI</p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-cream-50">2027-YIL <span class="italic text-festive-gold">bayram kechasi dasturi</span></h2>
+        </div>
+        <span id="plan-count" class="px-4 py-1.5 rounded-full bg-evergreen-800 border border-festive-gold/30 text-xs font-bold text-festive-gold">
+          Mening rejam: 0/4
+        </span>
+      </div>
+
+      <!-- 4 Horizontal Slot Cards -->
+      <div id="slot-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-5"></div>
+
+      <!-- Active Detail Panel -->
+      <div id="slot-detail" class="bg-cream-100 text-evergreen-950 rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       7. TILAKLAR DEVORI
+  =========================================== -->
+  <section id="tilaklar" class="relative z-10 py-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+        <div>
+          <p class="text-[11px] font-bold tracking-[0.22em] uppercase text-festive-gold mb-2">SAMIMIY NIYATLAR</p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-cream-50">2027-YIL UCHUN <span class="italic text-festive-gold">tilaklar devori</span></h2>
+        </div>
+        <div id="wish-filters" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Form -->
+        <form id="wish-form" class="lg:col-span-4 bg-cream-100 text-evergreen-950 rounded-3xl p-6 shadow-2xl space-y-4" novalidate>
+          <h3 class="font-serif text-2xl font-bold">O'z tilagingizni qoldiring</h3>
+          <input id="w-name" type="text" placeholder="Ismingiz" class="w-full px-4 py-3 rounded-xl bg-white border border-cream-300 text-sm focus:outline-none focus:ring-2 focus:ring-festive-red" />
+          <div class="grid grid-cols-2 gap-3">
+            <input id="w-city" type="text" placeholder="Shahar" value="Toshkent" class="w-full px-3 py-3 rounded-xl bg-white border border-cream-300 text-sm focus:outline-none focus:ring-2 focus:ring-festive-red" />
+            <select id="w-cat" class="w-full px-3 py-3 rounded-xl bg-white border border-cream-300 text-sm focus:outline-none focus:ring-2 focus:ring-festive-red">
+              <option value="Oila">Oila</option>
+              <option value="Muvaffaqiyat">Muvaffaqiyat</option>
+              <option value="Sayohat">Sayohat</option>
+            </select>
+          </div>
+          <div>
+            <textarea id="w-text" rows="3" placeholder="2027-yil barchaga baxt va omad olib kelsin..." class="w-full px-4 py-3 rounded-xl bg-white border border-cream-300 text-sm focus:outline-none focus:ring-2 focus:ring-festive-red resize-none"></textarea>
+            <p id="w-err" class="hidden text-xs font-bold text-festive-red mt-1">Tilak kamida 8 ta belgidan iborat bo'lishi kerak.</p>
+          </div>
+          <button type="submit" class="w-full bg-festive-red hover:bg-festive-redDark text-white text-[11px] font-bold uppercase tracking-wider py-3.5 rounded-xl shadow-lg transition-all active:scale-95">
+            TILAK YUBORISH VA SALYUT OTISH
+          </button>
+        </form>
+
+        <!-- Right Wishes Grid -->
+        <div id="wishes-grid" class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       8. VIP TAKLIFNOMA SECTION (INLINE SPLIT)
+  =========================================== -->
+  <section id="taklifnoma" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 bg-evergreen-950/75 border-t border-cream-100/10">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Left Dark Banner -->
+      <div class="lg:col-span-6 space-y-6">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-festive-gold/15 border border-festive-gold/35 text-festive-gold text-[11px] font-bold uppercase tracking-widest">
+          ELEKTRON TAKLIFNOMA · BEPUL
+        </span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold leading-tight text-cream-50">
+          Bayram kechasi uchun <span class="italic text-festive-gold">shaxsiy taklifnoma</span> oling
+        </h2>
+        <p class="text-sm sm:text-base text-cream-100/80 max-w-lg">
+          Mehmonlar ro'yxatiga yoziling va o'z ismingiz tushirilgan VIP taklifnoma raqamini darhol qo'lga kiriting.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <div class="bg-evergreen-800 border border-cream-100/15 rounded-2xl px-4 py-3 text-center">
+            <div class="font-serif text-xl font-bold text-festive-gold">19:30</div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-cream-100/70">BOSHLANISH</div>
+          </div>
+          <div class="bg-evergreen-800 border border-cream-100/15 rounded-2xl px-4 py-3 text-center">
+            <div class="font-serif text-xl font-bold text-festive-gold">3 ta</div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-cream-100/70">HUDUD</div>
+          </div>
+          <div class="bg-evergreen-800 border border-cream-100/15 rounded-2xl px-4 py-3 text-center">
+            <div class="font-serif text-xl font-bold text-festive-gold">00:00</div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-cream-100/70">SALYUT</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Cream Form / Printable Ticket -->
+      <div class="lg:col-span-6">
+        <div id="t-form-box" class="bg-cream-100 text-evergreen-950 rounded-3xl p-6 sm:p-8 shadow-2xl">
+          <form id="ticket-form" class="space-y-4" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider mb-1 text-evergreen-800">ISM VA FAMILIYA</label>
+                <input id="t-name" type="text" placeholder="Hadichabonu Ro'ziboyeva" class="w-full px-4 py-3 rounded-xl bg-white border border-cream-300 text-sm focus:outline-none focus:ring-2 focus:ring-festive-red" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider mb-1 text-evergreen-800">TELEFON YOKI EMAIL</label>
+                <input id="t-contact" type="text" placeholder="+998 90 123 45 67" class="w-full px-4 py-3 rounded-xl bg-white border border-cream-300 text-sm focus:outline-none focus:ring-2 focus:ring-festive-red" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider mb-1 text-evergreen-800">MEHMONLAR SONI</label>
+                <select id="t-guests" class="w-full px-4 py-3 rounded-xl bg-white border border-cream-300 text-sm">
+                  <option>1 kishi</option>
+                  <option selected>2 kishi</option>
+                  <option>3 kishi</option>
+                  <option>4 kishi</option>
+                  <option>5 kishi</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider mb-1 text-evergreen-800">HUDUDNI TANLANG</label>
+                <select id="t-zone" class="w-full px-4 py-3 rounded-xl bg-white border border-cream-300 text-sm">
+                  <option>Asosiy zal</option>
+                  <option>VIP Balkon</option>
+                  <option>Ochiq maydon</option>
+                </select>
+              </div>
+            </div>
+            <p id="t-err" class="hidden text-xs font-bold text-festive-red">Iltimos, ism va telefon/email kiriting.</p>
+            <button type="submit" class="w-full bg-festive-red hover:bg-festive-redDark text-white text-[11px] font-bold uppercase tracking-wider py-4 rounded-xl shadow-lg transition-all active:scale-95">
+              TAKLIFNOMANI TASDIQLASH VA SALYUT OTISH
+            </button>
+          </form>
+        </div>
+
+        <!-- Digital Printable Ticket -->
+        <div id="t-result-box" class="hidden bg-cream-100 text-evergreen-950 rounded-3xl p-6 sm:p-8 shadow-2xl">
+          <div id="ticket-card" class="bg-white border-2 border-dashed border-festive-gold rounded-2xl p-6">
+            <div class="flex justify-between items-center border-b border-cream-200 pb-3 mb-4 text-[11px] font-bold">
+              <span class="text-festive-emerald uppercase">● VIP BAYRAM TAKLIFNOMASI</span>
+              <span class="text-evergreen-800/50">31.12.2026</span>
+            </div>
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <div class="text-[10px] font-bold uppercase text-evergreen-800/60">TAKLIFNOMA RAQAMI</div>
+                <div id="res-id" class="font-serif text-3xl font-bold text-evergreen-950">NY-2027-8433</div>
+              </div>
+              <div class="w-16 h-16 bg-evergreen-950 p-1.5 rounded-lg shrink-0">
+                <svg viewBox="0 0 24 24" class="w-full h-full fill-cream-50">
+                  <rect x="2" y="2" width="7" height="7" rx="1"/><rect x="15" y="2" width="7" height="7" rx="1"/><rect x="2" y="15" width="7" height="7" rx="1"/>
+                  <rect x="4" y="4" width="3" height="3" fill="#081b15"/><rect x="17" y="4" width="3" height="3" fill="#081b15"/><rect x="4" y="17" width="3" height="3" fill="#081b15"/>
+                  <rect x="11" y="2" width="2" height="6"/><rect x="11" y="11" width="5" height="2"/><rect x="15" y="15" width="5" height="5"/>
+                </svg>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 mt-4 pt-3 border-t border-cream-200 text-xs">
+              <div><div class="text-[10px] uppercase text-evergreen-800/60">Mehmon</div><div id="res-name" class="font-bold"></div><div id="res-contact" class="text-evergreen-800/70"></div></div>
+              <div><div class="text-[10px] uppercase text-evergreen-800/60">Hudud &amp; Soni</div><div id="res-zone" class="font-bold"></div><div id="res-guests" class="text-evergreen-800/70"></div></div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3 mt-5">
+            <button onclick="window.print()" class="bg-festive-emerald hover:bg-emerald-800 text-white text-[11px] font-bold uppercase py-3 rounded-xl">🖨 Chop etish</button>
+            <button onclick="resetTicket()" class="bg-evergreen-900 hover:bg-evergreen-800 text-cream-50 text-[11px] font-bold uppercase py-3 rounded-xl">YANA TAKLIFNOMA RASMIYLASHTIRISH</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Notification Toast -->
+  <div id="gift-toast" class="hidden fixed bottom-28 right-5 z-[1000] max-w-[260px] bg-cream-50 text-evergreen-950 border-l-4 border-festive-red rounded-2xl p-4 shadow-2xl">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <div class="text-xs font-bold text-festive-red uppercase">🎁 Qorbobo sovg'a yubordi!</div>
+        <p class="text-[11px] text-evergreen-800/80 mt-1">2027-yil baxt, omad va unutilmas quvonch olib kelsin!</p>
+      </div>
+      <button onclick="document.getElementById('gift-toast').classList.add('hidden')" class="text-xs font-bold text-evergreen-800/60 hover:text-evergreen-950">✕</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="relative z-10 py-8 text-center text-xs text-cream-200/60 bg-evergreen-950 border-t border-cream-100/10">
+    <p class="font-serif text-base text-cream-50">Yangi Yil <span class="text-festive-gold italic">2027</span></p>
+    <p class="mt-1">Mo'jizalar, quvonch va tinchlik yili bo'lsin! ✨</p>
+  </footer>
+
+  <!-- ==========================================
+       JAVASCRIPT ENGINE
+  =========================================== -->
+  <script>
+    /* 1. WEB AUDIO API — SYNTHESIZED NEW YEAR MELODY */
+    let audioCtx = null, musicOn = false, melodyTimer = null, nIdx = 0;
+    const FREQ = { E4:329.63, F4:349.23, G4:392.00, C4:261.63, D4:293.66, R:0 };
+    const SONG = [
+      ['E4',0.26],['E4',0.26],['E4',0.52],['E4',0.26],['E4',0.26],['E4',0.52],
+      ['E4',0.26],['G4',0.26],['C4',0.36],['D4',0.16],['E4',0.85],['R',0.2],
+      ['F4',0.26],['F4',0.26],['F4',0.36],['F4',0.16],['F4',0.26],['E4',0.26],
+      ['E4',0.26],['E4',0.13],['E4',0.13],['E4',0.26],['D4',0.26],['D4',0.26],
+      ['E4',0.26],['D4',0.46],['G4',0.52],['R',0.25]
+    ];
+    function bell(f, d) {
+      if (!audioCtx || !f) return;
+      const t = audioCtx.currentTime, o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'triangle'; o.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.exponentialRampToValueAtTime(0.08, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, t + d * 0.95);
+      o.connect(g).connect(audioCtx.destination); o.start(t); o.stop(t + d);
+    }
+    function nextNote() {
+      if (!musicOn) return;
+      const [n, d] = SONG[nIdx % SONG.length];
+      bell(FREQ[n] || 0, d); nIdx++;
+      melodyTimer = setTimeout(nextNote, d * 1000);
+    }
+    function toggleMusic() {
+      musicOn = !musicOn;
+      const vid = document.getElementById('hero-video');
+      if (musicOn) {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        if (vid.src) vid.muted = false;
+        document.getElementById('sound-icon').textContent = '🔊';
+        document.getElementById('sound-label').textContent = "OVOZNI O'CHIRISH";
+        document.getElementById('eq-bars').classList.add('eq-on');
+        nextNote();
+      } else {
+        clearTimeout(melodyTimer);
+        if (vid.src) vid.muted = true;
+        document.getElementById('sound-icon').textContent = '🔇';
+        document.getElementById('sound-label').textContent = 'OVOZNI YOQISH';
+        document.getElementById('eq-bars').classList.remove('eq-on');
+      }
+    }
+
+    /* 2. VIDEO UPLOAD & PAUSE/PLAY */
+    let animPaused = false;
+    document.getElementById('video-input').addEventListener('change', (e) => {
+      const f = e.target.files?.[0]; if (!f) return;
+      const v = document.getElementById('hero-video');
+      v.src = URL.createObjectURL(f);
+      v.classList.remove('opacity-0'); v.classList.add('opacity-75');
+      if (musicOn) v.muted = false;
+      v.play().catch(() => {});
+    });
+    function togglePlayState() {
+      animPaused = !animPaused;
+      const v = document.getElementById('hero-video');
+      const b = document.getElementById('btn-pause');
+      if (animPaused) {
+        if (v.src) v.pause();
+        b.textContent = '▶ DAVOM ETTIRISH';
+      } else {
+        if (v.src) v.play().catch(() => {});
+        b.textContent = "⏸ TO'XTATISH";
+      }
+    }
+
+    /* 3. COUNTDOWN TO JAN 1, 2027 */
+    function tick() {
+      const target = new Date('2027-01-01T00:00:00+05:00').getTime();
+      let diff = Math.max(0, target - Date.now());
+      const d = Math.floor(diff / 86400000); diff -= d * 86400000;
+      const h = Math.floor(diff / 3600000); diff -= h * 3600000;
+      const m = Math.floor(diff / 60000); diff -= m * 60000;
+      const s = Math.floor(diff / 1000);
+      document.getElementById('cd-d').textContent = String(d).padStart(2, '0');
+      document.getElementById('cd-h').textContent = String(h).padStart(2, '0');
+      document.getElementById('cd-m').textContent = String(m).padStart(2, '0');
+      document.getElementById('cd-s').textContent = String(s).padStart(2, '0');
+    }
+    setInterval(tick, 1000); tick();
+
+    /* 4. CANVAS: SNOW, ROCKETS (FROM QORQIZ LEFT), GIFTS/SNOWBALLS (FROM QORBOBO RIGHT) */
+    const canvas = document.getElementById('fx-canvas'), ctx = canvas.getContext('2d');
+    let W = 0, H = 0;
+    function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+    window.addEventListener('resize', resize); resize();
+
+    const snow = Array.from({ length: 95 }, () => ({
+      x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.5 + 0.8,
+      vx: (Math.random() - 0.5) * 0.6, vy: Math.random() * 1.1 + 0.4, a: Math.random() * 0.6 + 0.3
+    }));
+    const rockets = [], sparks = [], throwns = [];
+
+    function shootRocketFromQorqiz() {
+      const color = ['#f5c84c', '#e04335', '#60a5fa', '#4ade80', '#e879f9'][Math.floor(Math.random() * 5)];
+      const tx = W * (0.25 + Math.random() * 0.6), ty = H * (0.12 + Math.random() * 0.3);
+      rockets.push({ x: 95, y: H - 110, vx: (tx - 95) / 40, vy: (ty - (H - 110)) / 40, life: 40, color });
+    }
+    function throwFromQorbobo(type = 'gift') {
+      throwns.push({
+        type, x: W - 85, y: H - 95,
+        vx: -(3.5 + Math.random() * 4.5), vy: -(10 + Math.random() * 5),
+        rot: 0, vrot: (Math.random() - 0.5) * 0.2,
+        size: type === 'gift' ? 22 : 11,
+        color: ['#e04335', '#f5c84c', '#1b5e43'][Math.floor(Math.random() * 3)]
+      });
+    }
+    function explode(x, y, color) {
+      for (let i = 0; i < 42; i++) {
+        const a = (Math.PI * 2 * i) / 42 + Math.random() * 0.1, sp = 1.6 + Math.random() * 4.5;
+        sparks.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, decay: 0.015 + Math.random() * 0.012, r: 1.5 + Math.random() * 2, color });
+      }
+    }
+    function launchVolley(n = 6) { for (let i = 0; i < n; i++) setTimeout(shootRocketFromQorqiz, i * 220); }
+    function flash(id) {
+      const el = document.getElementById(id);
+      el.classList.add('speech-open');
+      setTimeout(() => el.classList.remove('speech-open'), 3000);
+    }
+    function qorqizAction() { flash('qorqiz-speech'); launchVolley(6); if (musicOn) bell(659.25, 0.25); }
+    function qorboboAction() {
+      flash('qorbobo-speech');
+      for (let i = 0; i < 5; i++) setTimeout(() => throwFromQorbobo(i % 2 === 0 ? 'gift' : 'snow'), i * 160);
+      showToast();
+      if (musicOn) bell(523.25, 0.25);
+    }
+    function showToast() {
+      const t = document.getElementById('gift-toast');
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 4000);
+    }
+
+    // Automatic ambient actions
+    setInterval(() => { if (!animPaused) shootRocketFromQorqiz(); }, 5200);
+    setInterval(() => { if (!animPaused) throwFromQorbobo(Math.random() > 0.4 ? 'gift' : 'snow'); }, 4500);
+
+    function loop() {
+      ctx.clearRect(0, 0, W, H);
+      if (!animPaused) {
+        // Snow
+        ctx.fillStyle = '#fff';
+        for (const s of snow) {
+          s.x += s.vx; s.y += s.vy;
+          if (s.y > H + 10) { s.y = -10; s.x = Math.random() * W; }
+          if (s.x > W + 10) s.x = -10; if (s.x < -10) s.x = W + 10;
+          ctx.globalAlpha = s.a; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // Thrown gifts & snowballs from Qorbobo
+        for (let i = throwns.length - 1; i >= 0; i--) {
+          const t = throwns[i];
+          t.x += t.vx; t.y += t.vy; t.vy += 0.28; t.rot += t.vrot;
+          if (t.y > H + 40) { throwns.splice(i, 1); continue; }
+          ctx.save(); ctx.translate(t.x, t.y); ctx.rotate(t.rot);
+          if (t.type === 'gift') {
+            const s = t.size;
+            ctx.fillStyle = t.color; ctx.fillRect(-s/2, -s/2, s, s);
+            ctx.fillStyle = '#fdfaf4'; ctx.fillRect(-s/8, -s/2, s/4, s); ctx.fillRect(-s/2, -s/8, s, s/4);
+          } else {
+            ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, 0, t.size, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        // Rockets from Qorqiz
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const r = rockets[i]; r.x += r.vx; r.y += r.vy; r.life--;
+          ctx.fillStyle = r.color; ctx.beginPath(); ctx.arc(r.x, r.y, 3.5, 0, Math.PI * 2); ctx.fill();
+          if (r.life <= 0) { explode(r.x, r.y, r.color); rockets.splice(i, 1); }
+        }
+
+        // Firework sparks
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const p = sparks[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.055; p.vx *= 0.985; p.life -= p.decay;
+          if (p.life <= 0) { sparks.splice(i, 1); continue; }
+          ctx.globalAlpha = p.life; ctx.fillStyle = p.color;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+      requestAnimationFrame(loop);
+    }
+    loop();
+
+    /* 5. SEHRLI ARCHA */
+    const ORNS = [
+      { badge: '● QIZIL SHAR', quote: '"Bu yil sizni katta oilaviy quvonch va iliq uchrashuvlar kutmoqda!"' },
+      { badge: '● OLTIN SHAR', quote: '"Moliyaviy muvaffaqiyat va barakali loyihalar eshigini ochasiz!"' },
+      { badge: '● MOVIY SHAR', quote: '"Orzu qilgan shaharlaringizga unutilmas sayohat nasib etadi!"' },
+      { badge: '● BINAFSHA SHAR', quote: '"Ijodiy ilhom va yangi samimiy do\'stliklar yili bo\'ladi!"' },
+      { badge: '● YOQUT SHAR', quote: '"Mustahkam sog\'liq va cheksiz mehr-muhabbat hamroh bo\'lsin!"' },
+      { badge: '● ZUMRAD SHAR', quote: '"Eng katta maqsadingiz 2027-yilda ro\'yobga chiqadi!"' },
+    ];
+    let opened = JSON.parse(localStorage.getItem('ny27_o') || '[]');
+    function updateOrn() {
+      document.getElementById('orn-progress').textContent = `Archa o'yinchoqlari: ${opened.length}/6 ochildi`;
+      document.querySelectorAll('.ornament').forEach(el => {
+        if (opened.includes(Number(el.dataset.id))) el.classList.add('opened');
+      });
+    }
+    function openOrnament(id) {
+      document.getElementById('pred-badge').textContent = ORNS[id].badge;
+      document.getElementById('pred-quote').textContent = ORNS[id].quote;
+      if (!opened.includes(id)) {
+        opened.push(id);
+        localStorage.setItem('ny27_o', JSON.stringify(opened));
+        if (opened.length === 6) launchVolley(10);
+      }
+      updateOrn(); shootRocketFromQorqiz();
+    }
+    updateOrn();
+
+    /* 6. BAYRAM DASTURI (4 SELECTABLE SLOTS) */
+    const SLOTS = [
+      { id:'s1', num:'01', time:'19:30 - 20:45', title:'Qorbobo va Qorqiz kutib olishi', place:'MARKAZIY ARCHA MAYDONI', desc:"Qorbobo va Qorqiz bilan jonli muloqot, bolalar uchun sovg'alar ulashish va archa yonida suratga tushish." },
+      { id:'s2', num:'02', time:'21:00 - 22:30', title:"Qiziqarli o'yinlar va tanlovlar", place:'ASOSIY SAHNA', desc:"Oila a'zolari va do'stlar uchun quvnoq viktorina, musiqiy o'yinlar va maxsus sovrinlar." },
+      { id:'s3', num:'03', time:'22:30 - 23:45', title:'Bayramona dasturxon', place:'ZUMRAD ZAL', desc:"Milliy va yevropa taomlari, issiq choy va shirinliklar bilan iliq davra suhbati." },
+      { id:'s4', num:'04', time:'23:55 - 00:30', title:'Yarim tun salyuti va tilaklar', place:'OCHIQ MAYDON', desc:"2027-yilni katta bayramona salyut va eng ezgu niyatlar bilan birgalikda kutib olamiz!" },
+    ];
+    let activeSlot = 's1', myPlan = JSON.parse(localStorage.getItem('ny27_plan') || '["s1"]');
+    function renderSlots() {
+      document.getElementById('plan-count').textContent = `Mening rejam: ${myPlan.length}/4`;
+      document.getElementById('slot-cards').innerHTML = SLOTS.map(s => `
+        <button onclick="selectSlot('${s.id}')" class="text-left rounded-2xl p-4 transition-all border ${s.id === activeSlot ? 'bg-festive-red text-white border-festive-red shadow-lg' : 'bg-cream-100 text-evergreen-950 border-cream-200 hover:border-festive-gold'}">
+          <div class="text-[11px] font-bold opacity-75">${s.num} · ${s.time}</div>
+          <div class="font-serif text-base font-bold mt-1 leading-snug">${s.title}</div>
+        </button>
+      `).join('');
+      const cur = SLOTS.find(x => x.id === activeSlot);
+      const saved = myPlan.includes(cur.id);
+      document.getElementById('slot-detail').innerHTML = `
+        <div>
+          <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-wider">
+            <span class="px-2.5 py-1 rounded-full bg-festive-red/10 text-festive-red">${cur.time}</span>
+            <span class="text-evergreen-800/70">● ${cur.place}</span>
+          </div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold mt-2">${cur.title}</h3>
+          <p class="text-sm text-evergreen-800/80 mt-2 max-w-2xl">${cur.desc}</p>
+        </div>
+        <button onclick="togglePlan('${cur.id}')" class="shrink-0 px-6 py-3.5 rounded-xl text-[11px] font-bold uppercase tracking-wider transition-all ${saved ? 'bg-festive-emerald text-white' : 'bg-evergreen-900 text-cream-50 hover:bg-evergreen-800'}">
+          ${saved ? "✓ REJAGA QO'SHILGAN" : "REJAGA QO'SHISH"}
+        </button>`;
+    }
+    function selectSlot(id) { activeSlot = id; renderSlots(); }
+    function togglePlan(id) {
+      myPlan = myPlan.includes(id) ? myPlan.filter(x => x !== id) : [...myPlan, id];
+      localStorage.setItem('ny27_plan', JSON.stringify(myPlan)); renderSlots();
+    }
+    renderSlots();
+
+    /* 7. TILAKLAR DEVORI */
+    const CARD_STYLES = ['bg-cream-100 text-evergreen-950', 'bg-white text-evergreen-950', 'bg-emerald-50 text-evergreen-950', 'bg-amber-50 text-evergreen-950'];
+    let wishes = JSON.parse(localStorage.getItem('ny27_w') || 'null') || [
+      { id:'1', name:'Madina Karimova', city:'Toshkent', cat:'Oila', text:"Yangi yil har bir xonadonga tinchlik, totuvlik va mustahkam sog'liq olib kelsin.", date:'31-DEKABR', likes:18 },
+      { id:'2', name:'Azizbek Tursunov', city:'Samarqand', cat:'Muvaffaqiyat', text:"Boshlangan barcha ezgu loyihalar amalga oshsin va har kuningiz yutuqlarga boy bo'lsin.", date:'31-DEKABR', likes:24 },
+      { id:'3', name:'Nilufar Rustamova', city:'Buxoro', cat:'Sayohat', text:"Bu yil ko'plab go'zal shaharlarni ko'rish va dunyo mo'jizalarini kashf etish nasib etsin.", date:'BUGUN', likes:15 },
+    ];
+    let liked = JSON.parse(localStorage.getItem('ny27_l') || '[]'), activeCat = 'Barchasi';
+    function esc(s) { return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+    function renderFilters() {
+      const cats = ['Barchasi', 'Oila', 'Muvaffaqiyat', 'Sayohat'];
+      document.getElementById('wish-filters').innerHTML = cats.map(c => `
+        <button onclick="setCat('${c}')" class="px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-wider transition-all ${c === activeCat ? 'bg-festive-gold text-evergreen-950' : 'bg-evergreen-800 text-cream-100/80 border border-cream-100/15'}">${c}</button>
+      `).join('');
+    }
+    function setCat(c) { activeCat = c; renderFilters(); renderWishes(); }
+    function renderWishes() {
+      const list = activeCat === 'Barchasi' ? wishes : wishes.filter(w => w.cat === activeCat);
+      document.getElementById('wishes-grid').innerHTML = list.map((w, i) => `
+        <div class="${CARD_STYLES[i % CARD_STYLES.length]} rounded-2xl p-5 shadow-lg flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider">
+              <span class="px-2.5 py-0.5 rounded-full bg-festive-emerald/10 text-festive-emerald">${esc(w.cat)}</span>
+              <span class="opacity-55">${esc(w.date || 'BUGUN')}</span>
+            </div>
+            <p class="font-serif italic text-base mt-3 leading-relaxed">"${esc(w.text)}"</p>
+          </div>
+          <div class="flex items-center justify-between mt-4 pt-3 border-t border-black/10">
+            <span class="text-xs font-bold">${esc(w.name)} · <span class="font-normal opacity-65">${esc(w.city || '')}</span></span>
+            <button onclick="likeWish('${w.id}')" class="px-3 py-1 rounded-full text-xs font-bold ${liked.includes(w.id) ? 'bg-festive-red text-white' : 'bg-black/10'}">
+              ${liked.includes(w.id) ? '♥' : '♡'} ${w.likes}
+            </button>
+          </div>
+        </div>`).join('');
+    }
+    function likeWish(id) {
+      const w = wishes.find(x => x.id === id); if (!w) return;
+      if (liked.includes(id)) { liked = liked.filter(x => x !== id); w.likes = Math.max(0, w.likes - 1); }
+      else { liked.push(id); w.likes++; }
+      localStorage.setItem('ny27_l', JSON.stringify(liked));
+      localStorage.setItem('ny27_w', JSON.stringify(wishes)); renderWishes();
+    }
+    document.getElementById('wish-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('w-name').value.trim();
+      const city = document.getElementById('w-city').value.trim();
+      const cat = document.getElementById('w-cat').value;
+      const text = document.getElementById('w-text').value.trim();
+      if (text.length < 8) { document.getElementById('w-err').classList.remove('hidden'); return; }
+      document.getElementById('w-err').classList.add('hidden');
+      wishes.unshift({ id: String(Date.now()), name: name || 'Mehmon', city: city || 'Toshkent', cat, text, date: 'BUGUN', likes: 1 });
+      localStorage.setItem('ny27_w', JSON.stringify(wishes));
+      e.target.reset(); setCat('Barchasi'); launchVolley(6);
+    });
+    renderFilters(); renderWishes();
+
+    /* 8. VIP TAKLIFNOMA FORM */
+    function resetTicket() {
+      document.getElementById('t-form-box').classList.remove('hidden');
+      document.getElementById('t-result-box').classList.add('hidden');
+    }
+    function showTicket(t) {
+      document.getElementById('t-form-box').classList.add('hidden');
+      document.getElementById('t-result-box').classList.remove('hidden');
+      document.getElementById('res-id').textContent = t.id;
+      document.getElementById('res-name').textContent = t.name;
+      document.getElementById('res-contact').textContent = t.contact;
+      document.getElementById('res-zone').textContent = t.zone;
+      document.getElementById('res-guests').textContent = t.guests;
+    }
+    document.getElementById('ticket-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('t-name').value.trim();
+      const contact = document.getElementById('t-contact').value.trim();
+      const guests = document.getElementById('t-guests').value;
+      const zone = document.getElementById('t-zone').value;
+      if (!name || !contact) { document.getElementById('t-err').classList.remove('hidden'); return; }
+      document.getElementById('t-err').classList.add('hidden');
+      const ticket = { id: `NY-2027-${Math.floor(1000 + Math.random() * 9000)}`, name, contact, guests, zone };
+      localStorage.setItem('ny27_ticket', JSON.stringify(ticket));
+      showTicket(ticket); launchVolley(7);
+    });
+    const savedTicket = JSON.parse(localStorage.getItem('ny27_ticket') || 'null');
+    if (savedTicket) showTicket(savedTicket);
+  </script>
+</body>
+</html>
